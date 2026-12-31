@@ -63,7 +63,7 @@ def main() -> int:
     ap.add_argument("--probe", default="", help="Path to probe.json produced by agent/probe.py")
     ap.add_argument("--mode", required=True, choices=["solo", "dual", "multi"], help="Target deployment topology")
     ap.add_argument("--model", default="mistral-5-nano", help="Model id (e.g. mistral-5-nano, qwen4-35b-a3b, hy4.1-flash, deepseek-v4.1-flash)")
-    ap.add_argument("--engine", default="auto", choices=["auto", "basalt", "maya", "strata"], help="Engine choice or auto")
+    ap.add_argument("--engine", default="auto", choices=["auto", "basalt", "maya", "strata", "seppia", "qengine"], help="Engine choice or auto")
     ap.add_argument("--install-dir", default="", help="Target install base directory")
     # Manual fallback flags when probe.py cannot run
     ap.add_argument("--os", default="linux", choices=["linux", "windows"], help="Target OS (manual fallback)")
