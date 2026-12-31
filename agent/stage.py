@@ -107,6 +107,8 @@ echo [1/3] Stopping running local AI engine processes...
 taskkill /F /IM basalt.exe /T >nul 2>&1
 taskkill /F /IM strata-server.exe /T >nul 2>&1
 taskkill /F /IM maya-ds4.exe /T >nul 2>&1
+taskkill /F /IM seppia.exe /T >nul 2>&1
+taskkill /F /IM qengine.bat /T >nul 2>&1
 timeout /t 2 /nobreak >nul
 
 echo [2/3] Promoting staged directory...

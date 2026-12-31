@@ -66,7 +66,7 @@ def detect_installed_local(install_dir: pathlib.Path) -> dict[str, str]:
         return found
     for entry in sorted(install_dir.iterdir()):
         low = entry.name.lower()
-        for eng in ("basalt", "maya", "strata"):
+        for eng in ("basalt", "maya", "strata", "seppia", "qengine"):
             if low.startswith(eng):
                 m = re.search(r"v?\d+\.\d+\.\d+", entry.name)
                 found[eng] = m.group(0) if m else entry.name

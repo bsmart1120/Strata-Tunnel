@@ -5,9 +5,16 @@
       "display_name": "Basalt",
       "github_repo": "jesdga95/basalt",
       "binary_name": "basalt",
-      "modes": ["solo", "dual", "multi"],
+      "modes": [
+        "solo",
+        "dual",
+        "multi"
+      ],
       "multi_node_transport": "single-host multi-GPU (peer/split/tensor); solo node recommended for 12GB consumer GPUs",
-      "os_support": ["linux", "windows"],
+      "os_support": [
+        "linux",
+        "windows"
+      ],
       "strengths": [
         "Fastest consumer RTX 50-series (Blackwell sm_120) NVFP4/MXFP4/STQ engine",
         "Zero-SSD-spill RAM+VRAM expert tiering with automatic hot-expert promotion",
@@ -16,7 +23,9 @@
       "models": {
         "qwen4-35b-a3b": {
           "name": "Qwen4-35B-A3B (NVFP4 + DFlash2)",
-          "modes": ["solo"],
+          "modes": [
+            "solo"
+          ],
           "min_vram_gb": 12,
           "min_ram_gb": 32,
           "disk_gb": 33,
@@ -25,7 +34,10 @@
         },
         "mistral-5-nano": {
           "name": "Mistral 5 Nano (MXFP4)",
-          "modes": ["solo", "dual"],
+          "modes": [
+            "solo",
+            "dual"
+          ],
           "min_vram_gb": 12,
           "min_ram_gb": 64,
           "disk_gb": 56,
@@ -34,7 +46,10 @@
         },
         "hy4.1-flash": {
           "name": "Hy4.1-Flash (STQ 3.0bpw + DFly2.1)",
-          "modes": ["solo", "dual"],
+          "modes": [
+            "solo",
+            "dual"
+          ],
           "min_vram_gb": 12,
           "min_ram_gb": 64,
           "disk_gb": 123,
@@ -43,7 +58,10 @@
         },
         "muse-1.5-30b": {
           "name": "Muse-Glimmer-1.5-30B (STQ/NVFP4)",
-          "modes": ["solo", "dual"],
+          "modes": [
+            "solo",
+            "dual"
+          ],
           "min_vram_gb": 16,
           "min_ram_gb": 32,
           "disk_gb": 22,
@@ -60,9 +78,16 @@
       "display_name": "Project Maya",
       "github_repo": "mw00/project-maya",
       "binary_name": "maya-ds4",
-      "modes": ["solo", "dual", "multi"],
+      "modes": [
+        "solo",
+        "dual",
+        "multi"
+      ],
       "multi_node_transport": "LAN TCP front/part split (maya-ds4) or same-host multi-GPU layer split (maya-hy4)",
-      "os_support": ["linux", "windows"],
+      "os_support": [
+        "linux",
+        "windows"
+      ],
       "strengths": [
         "Runs ultra-large MoE models (DeepSeek-V4.1-Flash 552B) across consumer dual-PC 24GB VRAM pools",
         "Supports heterogeneous GPU layer-split with DFly2.1 / DSpark drafting",
@@ -71,7 +96,10 @@
       "models": {
         "deepseek-v4.1-flash": {
           "name": "DeepSeek-V4.1-Flash (UD-IQ1_M + DSpark)",
-          "modes": ["dual", "multi"],
+          "modes": [
+            "dual",
+            "multi"
+          ],
           "min_vram_gb": 24,
           "min_ram_gb": 64,
           "disk_gb": 270,
@@ -80,7 +108,10 @@
         },
         "hy4.1-flash": {
           "name": "Hy4.1-Flash (Maya-S IQ2_S + DFly2.1)",
-          "modes": ["solo", "dual"],
+          "modes": [
+            "solo",
+            "dual"
+          ],
           "min_vram_gb": 12,
           "min_ram_gb": 64,
           "disk_gb": 111,
@@ -97,9 +128,16 @@
       "display_name": "Strata",
       "github_repo": "Niko1221/Strata",
       "binary_name": "strata-server",
-      "modes": ["solo", "dual", "multi"],
+      "modes": [
+        "solo",
+        "dual",
+        "multi"
+      ],
       "multi_node_transport": "LAN TCP / Strata-Tunnel cross-host split",
-      "os_support": ["linux", "windows"],
+      "os_support": [
+        "linux",
+        "windows"
+      ],
       "strengths": [
         "Ultra-low-VRAM GGUF MoE offloading with DMTP5 / DFlash2 drafting",
         "Broad GGUF compatibility without needing .basalt pack conversion",
@@ -108,7 +146,10 @@
       "models": {
         "mistral-5-nano": {
           "name": "Mistral 5 Nano (GGUF + DMTP5)",
-          "modes": ["solo", "dual"],
+          "modes": [
+            "solo",
+            "dual"
+          ],
           "min_vram_gb": 12,
           "min_ram_gb": 64,
           "disk_gb": 58,
@@ -117,7 +158,9 @@
         },
         "qwen4-35b-a3b": {
           "name": "Qwen4-35B-A3B (GGUF + DFlash2)",
-          "modes": ["solo"],
+          "modes": [
+            "solo"
+          ],
           "min_vram_gb": 12,
           "min_ram_gb": 32,
           "disk_gb": 24,
@@ -128,6 +171,117 @@
       "gotchas": [
         "Check release notes for vision KV-cache reuse status; prefer Basalt when heavy multi-turn image workflows are needed.",
         "On Linux with systemd-oomd, verify memory pressure limits during cold-start mmap."
+      ]
+    },
+    "seppia": {
+      "display_name": "seppia",
+      "github_repo": "sfumato-ai/seppia",
+      "binary_name": "seppia.exe",
+      "modes": [
+        "solo"
+      ],
+      "multi_node_transport": "single GPU only (no multi-node split)",
+      "os_support": [
+        "linux",
+        "windows"
+      ],
+      "strengths": [
+        "Single-binary C++20/CUDA engine, no Python runtime in serving path",
+        "1M context on one 24 GiB GPU (SealKV trellis-coded KV compression)",
+        "Streams Qwen4 n-gram table from host RAM at 0.00 GiB VRAM",
+        "Native MTP / DFlash2 / DSpark drafters behind OpenAI + Anthropic APIs"
+      ],
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen4-35B-A3B (GGUF/EXL3, 1M)",
+          "modes": [
+            "solo"
+          ],
+          "min_vram_gb": 24,
+          "min_ram_gb": 32,
+          "disk_gb": 24,
+          "pack_repo": "Qwen/Qwen4-35B-A3B",
+          "default_flags": "--config cfg_qwen4.json --host 127.0.0.1 --port 8080"
+        },
+        "inkling-2-mini": {
+          "name": "Inkling-2-Mini (GGUF)",
+          "modes": [
+            "solo"
+          ],
+          "min_vram_gb": 24,
+          "min_ram_gb": 32,
+          "disk_gb": 12,
+          "pack_repo": "thinkingmachines/Inkling-2-Mini",
+          "default_flags": "--config cfg_inkling.json --host 127.0.0.1 --port 8080"
+        }
+      },
+      "gotchas": [
+        "Super early beta: breaking CLI changes between releases",
+        "Prebuilt cu134 (CUDA 13.4, recommended) and cu128 fallback builds"
+      ]
+    },
+    "qengine": {
+      "display_name": "QEngine",
+      "github_repo": "bpx03/QEngine",
+      "binary_name": "qengine",
+      "modes": [
+        "solo",
+        "dual",
+        "multi"
+      ],
+      "multi_node_transport": "GPU P2P / host-staged DMA; multi-card TP (tensor parallel) + pipeline",
+      "os_support": [
+        "linux",
+        "windows"
+      ],
+      "strengths": [
+        "C++/CUDA engine + Python server, 7 models, OpenAI + Anthropic APIs",
+        "Dynamic conversation slots (up to 32 concurrent conversations)",
+        "DFlash2 drafting, thinking loop guard, per-request timings",
+        "Windows installer + Docker image (ghcr.io/bpx03/qengine)"
+      ],
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen4-35B-A3B (KF4/INT6/INT4 checkpoint)",
+          "modes": [
+            "solo",
+            "dual"
+          ],
+          "min_vram_gb": 24,
+          "min_ram_gb": 32,
+          "disk_gb": 20,
+          "pack_repo": "bpx03/Qwen4-35B-A3B-KF4-DenseINT8-QEngine",
+          "default_flags": "--model models/Qwen4-35B-A3B --host 127.0.0.1 --port 8080"
+        },
+        "qwen3.8-flash-next": {
+          "name": "Qwen3.8-Flash-Next (QE-INT4)",
+          "modes": [
+            "dual"
+          ],
+          "min_vram_gb": 24,
+          "min_ram_gb": 140,
+          "disk_gb": 129,
+          "pack_repo": "bpx03/Qwen3.8-Flash-Next-QEngine",
+          "default_flags": "--model models/Qwen3.8-Flash-Next-QE-INT4 --host 127.0.0.1 --port 8080"
+        },
+        "qwen3.8-27b": {
+          "name": "Qwen3.8-27B (INT4)",
+          "modes": [
+            "solo",
+            "dual",
+            "multi"
+          ],
+          "min_vram_gb": 24,
+          "min_ram_gb": 32,
+          "disk_gb": 18,
+          "pack_repo": "RedHatAI/Qwen3.8-27B-INT4",
+          "default_flags": "--model models/Qwen3.8-27B-INT4 --host 127.0.0.1 --port 8080"
+        }
+      },
+      "gotchas": [
+        "Docker image ghcr.io/bpx03/qengine and Windows installer both available",
+        "Server has no API keys (bind to 127.0.0.1 or put behind a firewall/proxy)",
+        "First start tunes GEMMs and downloads drafters (~1.28 GB); later starts skip it"
       ]
     }
   }

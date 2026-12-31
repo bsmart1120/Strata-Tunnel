@@ -51,6 +51,10 @@ def score_candidate(eng_key: str, eng_obj: dict[str, Any], model_key: str, mode:
         score += 35
     if eng_key == "strata" and mode in ("dual", "multi"):
         score += 15
+    if eng_key == "seppia" and mode == "solo":
+        score += 20
+    if eng_key == "qengine" and mode in ("dual", "multi"):
+        score += 15
     return {"eligible": True, "score": score, "model_spec": m}
 
 
@@ -116,7 +120,7 @@ def main() -> int:
 
     # Evaluate candidates
     candidates = []
-    search_keys = [args.engine] if args.engine != "auto" else ["basalt", "maya", "strata"]
+    search_keys = [args.engine] if args.engine != "auto" else ["basalt", "maya", "strata", "seppia", "qengine"]
     for k in search_keys:
         ev = score_candidate(k, engines[k], args.model, args.mode, vram_gb, ram_gb, sm_blackwell)
         candidates.append({"engine": k, **ev})
